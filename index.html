@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amine | Portfolio</title>
+    <!-- Importing Icons (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+            --accent: #00e5ff; /* Cyan Tech Color */
+            --eye-white: #ffffff;
+            --eye-black: #000000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- THE WATCHING EYES --- */
+        .face-section {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .eye {
+            width: 80px;
+            height: 80px;
+            background: var(--eye-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .pupil-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: absolute;
+            /* This div rotates */
+        }
+
+        .pupil {
+            width: 35px;
+            height: 35px;
+            background: var(--eye-black);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 70%; /* Offset so we can see the rotation */
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- TEXT & CONTENT --- */
+        h1 {
+            font-size: 3rem;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .tagline {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+            margin-top: 0;
+        }
+
+        /* Contact Info */
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 1rem;
+        }
+
+        .contact-row i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .whatsapp-btn:hover { background-color: #1ebc57; }
+
+        /* Tech Icons */
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 2.5rem;
+            color: var(--accent);
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .tech-icons i {
+            transition: transform 0.2s;
+        }
+        .tech-icons i:hover { transform: scale(1.2); color: white; }
+
+        /* Project Links */
+        .project-link {
+            display: block;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            padding: 15px;
+            text-align: center;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. THE WATCHING EYES -->
+    <div class="face-section">
+        <div class="eye">
+            <div class="pupil-container" id="eye-left">
+                <div class="pupil"></div>
+            </div>
+        </div>
+        <div class="eye">
+            <div class="pupil-container" id="eye-right">
+                <div class="pupil"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. HEADER -->
+    <h1>AMINE</h1>
+    <p class="tagline">System Reservation Specialist & Web Developer</p>
+
+    <!-- 3. MAIN CONTENT CARDS -->
+    <div class="container">
+        
+        <!-- About Me Card -->
+        <div class="card">
+            <h2>About Me</h2>
+            <p>I create high-performance websites and specialize in reservation systems. Based in Morocco, I am always watching for the latest tech trends.</p>
+            
+            <div class="contact-row">
+                <i class="fas fa-envelope"></i>
+                <span>aminedkyar@gmail.com</span>
+            </div>
+            <div class="contact-row">
+                <i class="fas fa-phone"></i>
+                <span>+212 713 305 570</span>
+            </div>
+            
+            <a href="https://wa.me/212713305570" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </div>
+
+        <!-- Technologies Card -->
+        <div class="card" style="text-align: center;">
+            <h2>Technologies</h2>
+            <p>My Stack:</p>
+            <div class="tech-icons">
+                <i class="fab fa-java" title="Java"></i>
+                <i class="fab fa-python" title="Python"></i>
+                <i class="fab fa-react" title="React"></i>
+                <i class="fab fa-html5" title="HTML5"></i>
+                <i class="fab fa-css3-alt" title="CSS3"></i>
+            </div>
+        </div>
+
+        <!-- Projects Card -->
+        <div class="card">
+            <h2>Live Projects</h2>
+            <p>Check out my work:</p>
+            <a href="https://tomespa.com" target="_blank" class="project-link">tomespa.com</a>
+            <a href="https://becolor-rabat.com" target="_blank" class="project-link">becolor-rabat.com</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Amine Portfolio.
+    </footer>
+
+    <!-- 4. JAVASCRIPT FOR EYE MOVEMENT -->
+    <script>
+        document.addEventListener('mousemove', (event) => {
+            const eyes = [
+                { element: document.getElementById('eye-left'), parent: document.querySelectorAll('.eye')[0] },
+                { element: document.getElementById('eye-right'), parent: document.querySelectorAll('.eye')[1] }
+            ];
+
+            eyes.forEach(eyeObj => {
+                const eye = eyeObj.element;
+                const rect = eyeObj.parent.getBoundingClientRect();
+                
+                // Calculate center of the eye
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+
+                // Calculate angle in radians
+                const radian = Math.atan2(event.pageX - x, event.pageY - y);
+                
+                // Convert to degrees and adjust (start from top)
+                const rotate = (radian * (180 / Math.PI) * -1) + 270;
+
+                // Apply rotation
+                eye.style.transform = `rotate(${rotate}deg)`;
+            });
+        });
+    </script>
+
+</body>
+</html>
